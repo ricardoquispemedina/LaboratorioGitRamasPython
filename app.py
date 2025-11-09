@@ -15,3 +15,18 @@ if  __name__== "__main__":
     ventas = validar_montos(ventas)
     reporte = generar_reporte(ventas)
     print("REPORTE:", reporte)
+
+def validar_montos(montos):
+    validados = []
+    for i, m in enumerate(montos):
+        try:
+            valor = float(m) 
+            if valor < 0:
+                print(f"[AVISO] Monto negativo en posición {i}: {m} -> 0") 
+                valor = 0.0
+            validados.append(valor) 
+        except Exception:
+            print(f"[AVISO] Monto inválido en posición {i}: {m} -> 0") 
+            validados.append(0.0)
+    return validados
+
